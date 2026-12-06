@@ -6,6 +6,23 @@ semantic-ish versioning while in `0.x`.
 
 ## [Unreleased]
 
+## [0.1.7]
+
+### Fixed
+- Every tool failed on a fresh install with
+  `XClIdParseError: Signing script not found (assets: 1 loaded, 1 failed)`.
+  twscrape 0.21.0 builds the `x-client-transaction-id` header by looking for a
+  literal `sign.o-*.js` / `ondemand.s*.js` link on the X page, but X now serves
+  a hashed x-web build whose page links only `x-web/entry-client-<hash>.js` and
+  resolves the signing chunk from inside the bundle, so the lookup never
+  matched and no request could be signed. 0.21.1 locates the chunk in the
+  hashed build (vladkens/twscrape#380).
+
+### Dependencies
+- Bumped `twscrape` 0.21.0 to 0.21.1. No API or dependency changes: it only
+  fixes finding the signing chunk. Verified with `ruff check .`, `pytest -q`,
+  and a live `smoke`, `search`, and `user_profile` read.
+
 ## [0.1.6]
 
 ### Added
